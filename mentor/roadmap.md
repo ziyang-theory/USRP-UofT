@@ -104,6 +104,10 @@ The [November 13 meeting notes](../meetings/2026-11-13.md) describe possible dir
 
 Use this week to write up the research plan you discussed with Ziyang on [November 20](../meetings/2026-11-20.md). Submit your **formal research proposal** by your next meeting. There is no assigned reading this week.
 
+## Week 8
+
+If you are still choosing a project, continue looking for a research problem. If you have chosen one, work on the first step you discussed with Ziyang. The [November 27 meeting notes](../meetings/2026-11-27.md) include Jaylen's and Sanika's first steps. There is no assigned group reading this week.
+
 ## Write, ask, and share
 
 Add notes to your own folder in any format that works for you. Share what you learned and the questions you want to discuss with the group.

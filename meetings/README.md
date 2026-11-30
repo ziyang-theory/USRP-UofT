@@ -4,7 +4,7 @@
 
 We meet every Friday from 4:30 to 5:30 p.m. Toronto time on [Ziyang's Zoom meeting](https://utoronto.zoom.us/j/9668832476). We will share the passcode privately in the Discord channel.
 
-Our next regular Friday meeting is **Friday, November 27, 2026**, at the usual time. Please submit your formal research proposal by your next meeting. There is no assigned reading this week. See the [November 20 meeting notes](2026-11-20.md).
+Our next regular Friday meeting is **Friday, December 4, 2026**, at the usual time. This week's focus is choosing a research problem or starting work on your project. There is no assigned group reading. See the [November 27 meeting notes](2026-11-27.md).
 
 ### Agenda
 
@@ -22,6 +22,7 @@ There will be **no Wednesday meeting on October 28, 2026**, due to reading week.
 
 ## Meeting notes
 
+- [November 27, 2026: Research proposals and next steps](2026-11-27.md).
 - [November 20, 2026: Project proposal reviews and research plans](2026-11-20.md).
 - [November 13, 2026: Project proposals and research directions](2026-11-13.md).
 - [November 6, 2026: Secure multiparty computation and malicious security](2026-11-06.md).
