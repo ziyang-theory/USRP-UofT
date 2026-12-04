@@ -1,39 +1,44 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[handout]{usrp-math}
+\hypersetup{pdftitle={Proof investigation template}}
 
 \begin{document}
-\usrptitle{Proof investigation}{Template preview \textbullet\ Replace with your title, name and date}
-
+\usrptitle{Proof investigation}{Mathematical notebook template}
 \usrprunningtitle{Proof investigation}
 
 \section{Setup}
-[State the objects, assumptions and sources. Identify any prior results
-you plan to use.]
+\textit{Objects, assumptions, and earlier results used in the argument.}
 
-\section{Target and current evidence}
+\section{Conjecture and intermediate claim}
 \begin{conjecture}
-  \relax [State the proposed result with explicit quantifiers and assumptions.]
+  \textit{Proposed statement with its hypotheses and quantifiers.}
 \end{conjecture}
 
 \begin{claim}
-  \relax [Record a verified intermediate statement when you have one.]
+  Intermediate statement.
 \end{claim}
-% Attach a conventional proof to a verified claim.
-% \begin{proof}
-%   For a proof ending in a display, put \qedhere in that display.
-% \end{proof}
+\begin{proof}
+  \textit{Derivation from the stated assumptions or cited results.}
+\end{proof}
+
+\section{Cases and proof gap}
+\begin{center}
+  \begin{tabular}{@{}lp{.32\linewidth}p{.34\linewidth}@{}}
+    \toprule
+    \usrptablehead
+    \textbf{Case} & \textbf{Evidence} & \textbf{Remaining step}\\
+    \midrule
+    Boundary & \textit{Verified calculation} & \textit{Extension beyond the boundary}\\
+    General & \textit{Available bound} & \textit{Missing implication}\\
+    \bottomrule
+  \end{tabular}
+\end{center}
 
 \begin{proofattempt}
-  \relax [Record the approach, the last supported step and the first unresolved
-  inference. Include failed cases when they help locate the gap.]
+  Last justified inference and the first open step.
 \end{proofattempt}
 
 \begin{openquestion}
-  \relax [Write the smallest concrete question that would advance the argument.]
+  Smallest unresolved question suggested by the case analysis.
 \end{openquestion}
-
-% If useful, add a counterexample or compare assumptions with a cited result.
-% \bibliographystyle{plain}
-% \bibliography{references}
-
 \end{document}

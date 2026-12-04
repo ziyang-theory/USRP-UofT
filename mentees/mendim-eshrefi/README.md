@@ -1,35 +1,35 @@
 # Mendim Eshrefi
 
-Undergraduate Student Research Program, University of Toronto
+USRP-UofT · Theoretical computer science
 
-## Research interests
+My interests include computational learning theory, algorithms, and computational complexity.
 
-Computational learning theory, algorithms, computational complexity, and discrete mathematics.
+## Lecture notes
 
-## Research proposals
+| Week | CS Theory Toolkit | Files |
+| :-- | :-- | :-- |
+| 1 | Lecture 1 | [PDF](notes/Week1-notes.pdf) · [Markdown](notes/Week1-notes.md) |
+| 3 | Notes and reading links | [Index](notes/Week3-notes.md) |
+| 4 | Notes link | [Index](notes/Week4-notes.md) |
 
-A formal proposal is pending. [Proposal template](templates/research-proposal.tex) · [November 13 guidance](../../meetings/2026-11-13.md)
+## Research
 
-## Mathematical and lecture notes
+The [research index](research/README.md) lists the planned records for
+related work, problem statements, and proof investigations. See the
+[November 13 meeting](../../meetings/2026-11-13.md) for the proposal requirements.
 
-- [Week 1 — Lecture 1](notes/Week1-notes.md) · [Roadmap](../../mentor/roadmap.md#week-1)
-- [Week 3 — notes and resources](notes/Week3-notes.md) · [Roadmap](../../mentor/roadmap.md#week-3)
-- [Week 4 — notes](notes/Week4-notes.md) · [Roadmap](../../mentor/roadmap.md#week-4)
+## LaTeX
 
-## Literature investigations
+| Document | PDF | Source |
+| :-- | :-- | :-- |
+| Mathematical notes | [PDF](templates/previews/mathematical-notes.pdf) | [LaTeX](templates/mathematical-notes.tex) |
+| Proof investigation | [PDF](templates/previews/proof-investigation.pdf) | [LaTeX](templates/proof-investigation.tex) |
+| Research proposal | [PDF template](templates/previews/research-proposal.pdf) | [LaTeX](templates/research-proposal.tex) |
 
-Literature review planned. [Research index](research/README.md)
+[Build guide](templates/README.md) · [Style package](templates/usrp-math.sty) · [Bibliography](references.bib)
 
-## Mathematical explorations
+## Resources
 
-Problem formulations and proof investigations will be listed in the [research index](research/README.md).
-
-## LaTeX templates
-
-[Notes, proposal, and proof templates](templates/README.md), with build instructions and bibliography setup.
-
-## Research resources
-
-- [Shared roadmap](../../mentor/roadmap.md) and [optional readings](../../mentor/optional-readings.md)
-- [CS Theory Toolkit](https://www.cs.cmu.edu/~odonnell/toolkit20/)
-- [Contribution policy](../../CONTRIBUTING.md)
+[USRP roadmap](../../mentor/roadmap.md) ·
+[Optional readings](../../mentor/optional-readings.md) ·
+[CS Theory Toolkit](https://www.cs.cmu.edu/~odonnell/toolkit20/)

@@ -15,7 +15,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage{tcolorbox}
 \tcbuselibrary{breakable}
-\RequirePackage{algorithm,algpseudocode,booktabs}
+\RequirePackage{algorithm,algpseudocode,booktabs,colortbl}
 \RequirePackage[hidelinks]{hyperref}
 \RequirePackage{aliascnt}
 \RequirePackage[nameinlink,noabbrev]{cleveref}
@@ -24,15 +24,15 @@
 \definecolor{usrpCharcoal}{HTML}{434950}
 \definecolor{usrpPaper}{HTML}{F2F4F6}
 \definecolor{usrpRule}{HTML}{B5BEC8}
-\definecolor{usrpSection}{HTML}{AA1748}
-\definecolor{usrpBlue}{HTML}{154E92}
-\definecolor{usrpBlueTint}{HTML}{EFF6FC}
+\definecolor{usrpSection}{HTML}{AE123F}
+\definecolor{usrpBlue}{HTML}{144F9C}
+\definecolor{usrpBlueTint}{HTML}{ECF4FD}
 \definecolor{usrpGreen}{HTML}{22634C}
-\definecolor{usrpGreenTint}{HTML}{EDF7F0}
+\definecolor{usrpGreenTint}{HTML}{E9F6EE}
 \definecolor{usrpRed}{HTML}{963E2A}
-\definecolor{usrpRedTint}{HTML}{FCF1EC}
+\definecolor{usrpRedTint}{HTML}{FDF0E8}
 \definecolor{usrpViolet}{HTML}{69427D}
-\definecolor{usrpVioletTint}{HTML}{F6F0FA}
+\definecolor{usrpVioletTint}{HTML}{F4EDFA}
 \titleformat{\section}{\large\bfseries\color{usrpNavy}}{\thesection}{0.65em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{usrpNavy}}
   {\thesubsection}{0.65em}{}
@@ -66,6 +66,8 @@
     {\usrp@sectionmark{\thesection}}{.55em}{}
   \titleformat{\subsection}{\normalsize\sffamily\bfseries}
     {\usrp@sectionmark{\thesubsection}}{.55em}{}
+  \titleformat{\subsubsection}{\normalsize\sffamily\bfseries}
+    {\usrp@sectionmark{\thesubsubsection}}{.55em}{}
   \renewcommand{\usrptitle}[2]{%
     \par\begingroup\centering
       \vspace*{1.2ex}%
@@ -85,6 +87,9 @@
     \renewcommand{\headrulewidth}{\ifnum\value{page}>1 .4pt\else 0pt\fi}%
   }
 \fi
+
+% The header tint stops at the Booktabs rule when side padding is removed.
+\newcommand{\usrptablehead}{\rowcolor{usrpBlueTint}[0pt][0pt]}
 
 % Accent headings share the color of their statement frame.
 \newcommand{\usrp@boxedtheoremstyle}[3]{%
@@ -149,8 +154,8 @@
 \ifusrp@handout
   % Only selected statements receive color. Ordinary proofs stay in the text.
   \tcbset{usrp handout/.style={
-    usrp statement, colframe=#1, boxrule=.55pt, arc=3pt,
-    before skip=6pt plus 2pt, after skip=6pt plus 2pt
+    usrp statement, colframe=#1, boxrule=.65pt, arc=5pt,
+    before skip=7pt plus 2pt, after skip=7pt plus 2pt
   }}
   \tcolorboxenvironment{theorem}{usrp handout=usrpBlue,colback=usrpBlueTint}
   \tcolorboxenvironment{proposition}{usrp handout=usrpBlue,colback=usrpBlueTint}

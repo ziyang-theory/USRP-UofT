@@ -1,63 +1,66 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[handout]{usrp-math}
+\hypersetup{pdftitle={Hamming weight}}
 
 \begin{document}
-\usrptitle{Mathematical notes}{Typesetting demonstration}
-\usrprunningtitle{Mathematical notes}
+\usrptitle{Hamming weight}{Mathematical notes template}
+\usrprunningtitle{Hamming weight}
 
-% Choose sections as needed. For longer notes, consider \tableofcontents.
-\section{Source and reading material}
-Example of citing course materials \cite{usrpToolkit}. Record the relevant
-lecture and timestamp, or the paper section and page, in your own notes.
-
-% Other optional sections include Motivation and Mathematical prerequisites.
-\section{Definitions and notation}
+\section{Definitions}
 \begin{definition}[Hamming weight]
   \label{def:weight}
-  For \(x\in\bits^n\), its Hamming weight is \(\sum_{i=1}^{n}x_i\).
+  For \(x\in\bits^n\), the Hamming weight is \(w(x)=\sum_{i=1}^n x_i\).
 \end{definition}
 
-\section{Principal results}
+\section{Coordinatewise comparison}
 \begin{theorem}
   \label{thm:weight}
-  For \(x,y\in\bits^n\) with \(x_i\le y_i\) for every \(i\), the Hamming
-  weight of \(x\) is at most that of \(y\).
+  If \(x,y\in\bits^n\) and \(x_i\le y_i\) for every \(i\), then \(w(x)\le w(y)\).
 \end{theorem}
-
 \begin{proof}
-  Sum the coordinate inequalities and use \cref{def:weight}.
+  Sum the coordinate inequalities and apply \cref{def:weight}.
 \end{proof}
 
-\section{Worked example}
+\section{Examples and computation}
+\subsection{Three vectors of length four}
+\begin{center}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \usrptablehead
+    \textbf{Vector \(x\)} & \textbf{Indices with \(x_i=1\)} & \textbf{\(w(x)\)}\\
+    \midrule
+    \((0,0,0,0)\) & \(\varnothing\) & \(0\)\\
+    \((1,0,1,0)\) & \(\{1,3\}\) & \(2\)\\
+    \((1,0,1,1)\) & \(\{1,3,4\}\) & \(3\)\\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
 \begin{example}
-  The vector \((1,0,1,1)\) has Hamming weight \(3\).
+  The last two rows satisfy the hypothesis of \cref{thm:weight}.
 \end{example}
-\Cref{alg:weight} computes the quantity in \cref{def:weight} in
-\(\Oh(n)\) time on a word RAM with words large enough to hold \(n\).
-\Cref{thm:weight} compares the results on coordinatewise ordered inputs.
+
+\subsection{A linear scan}
+On a word RAM with words large enough to hold \(n\),
+\cref{alg:weight} takes \(\Oh(n)\) time. For background on the model,
+see Lecture 6c of the CS Theory Toolkit~\cite{usrpToolkit}.
 
 \begin{algorithm}[htbp]
   \caption{Count the ones in a bit vector}
   \label{alg:weight}
   \begin{algorithmic}[1]
-    \Input Vector \(x\) of length \(n\)
-    \Output Integer \(s\)
-    \Precondition \(x\in\bits^n\)
-    \Postcondition \(s=\sum_{i=1}^{n}x_i\)
+    \Input \(x\in\bits^n\)
+    \Output \(w(x)\)
     \State \(s\gets 0\)
-    \For{\(i=1,\ldots,n\)}
+    \For{\(i=1,\dots,n\)}
       \State \(s\gets s+x_i\)
     \EndFor
     \State \Return \(s\)
   \end{algorithmic}
 \end{algorithm}
 
-% Optional sections for your own work:
-% \section{Proofs}
-% \section{Independent observations}
-% \section{Questions and difficulties}
-% \section{Further mathematical investigations}
-
+% Optional sections: source and reading material, motivation, prerequisites,
+% proofs, independent observations, questions, and further investigations.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
