@@ -1,0 +1,63 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[handout]{usrp-math}
+
+\begin{document}
+\usrptitle{Mathematical notes}{Typesetting demonstration}
+\usrprunningtitle{Mathematical notes}
+
+% Choose sections as needed. For longer notes, consider \tableofcontents.
+\section{Source and reading material}
+Example of citing course materials \cite{usrpToolkit}. Record the relevant
+lecture and timestamp, or the paper section and page, in your own notes.
+
+% Other optional sections include Motivation and Mathematical prerequisites.
+\section{Definitions and notation}
+\begin{definition}[Hamming weight]
+  \label{def:weight}
+  For \(x\in\bits^n\), its Hamming weight is \(\sum_{i=1}^{n}x_i\).
+\end{definition}
+
+\section{Principal results}
+\begin{theorem}
+  \label{thm:weight}
+  For \(x,y\in\bits^n\) with \(x_i\le y_i\) for every \(i\), the Hamming
+  weight of \(x\) is at most that of \(y\).
+\end{theorem}
+
+\begin{proof}
+  Sum the coordinate inequalities and use \cref{def:weight}.
+\end{proof}
+
+\section{Worked example}
+\begin{example}
+  The vector \((1,0,1,1)\) has Hamming weight \(3\).
+\end{example}
+\Cref{alg:weight} computes the quantity in \cref{def:weight} in
+\(\Oh(n)\) time on a word RAM with words large enough to hold \(n\).
+\Cref{thm:weight} compares the results on coordinatewise ordered inputs.
+
+\begin{algorithm}[htbp]
+  \caption{Count the ones in a bit vector}
+  \label{alg:weight}
+  \begin{algorithmic}[1]
+    \Input Vector \(x\) of length \(n\)
+    \Output Integer \(s\)
+    \Precondition \(x\in\bits^n\)
+    \Postcondition \(s=\sum_{i=1}^{n}x_i\)
+    \State \(s\gets 0\)
+    \For{\(i=1,\ldots,n\)}
+      \State \(s\gets s+x_i\)
+    \EndFor
+    \State \Return \(s\)
+  \end{algorithmic}
+\end{algorithm}
+
+% Optional sections for your own work:
+% \section{Proofs}
+% \section{Independent observations}
+% \section{Questions and difficulties}
+% \section{Further mathematical investigations}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
