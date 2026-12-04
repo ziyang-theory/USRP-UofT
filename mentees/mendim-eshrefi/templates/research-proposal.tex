@@ -1,33 +1,42 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage{usrp-math}
+\usepackage[handout]{usrp-math}
+\hypersetup{pdftitle={Research proposal template}}
 
 \begin{document}
-\usrptitle{Research proposal}{Template preview \textbullet\ Replace with your title, name and date}
+\usrptitle{Research proposal}{USRP-UofT \quad|\quad Template}
 
-% Aim for one page, with a maximum of two including references.
-\section*{Background and motivation}
-[Introduce the setting and explain why the theoretical question matters.]
+% One page preferred, two pages maximum including references.
+\section{Background and motivation}
+\textit{Setting, motivation, and theoretical context.}
 
-\section*{Formal research question}
-[Specify the computational model, inputs, assumptions and target statement.]
+\section{Research question}
+\textit{Computational model, assumptions, and precise question.}
 
-\section*{Closest related work}
-[Identify the closest results and compare their assumptions and guarantees.]
+\section{Related work}
+\textit{Closest results and the assumptions or guarantees that matter.}
 
-\section*{Intended contribution}
-[State the result you aim to prove. Support any novelty claim with evidence.]
+\section{Intended contribution}
+\textit{Proposed result and its relation to known work.}
 
-\section*{Proposed mathematical methodology}
-[Identify a TCS technique and explain how it could address the question.]
+\section{Mathematical approach}
+\textit{Proof techniques, reductions, or algorithms under consideration.}
 
-\section*{Initial research steps}
-[Describe the first result, special case or prior argument you will check.]
+\section{Initial steps}
+\begin{center}
+  \begin{tabular}{@{}lp{.63\linewidth}@{}}
+    \toprule
+    \usrptablehead
+    \textbf{Stage} & \textbf{First deliverable}\\
+    \midrule
+    Prior work & \textit{Closest theorem and comparison of assumptions.}\\
+    Special case & \textit{Smallest test case and a criterion for success.}\\
+    \bottomrule
+  \end{tabular}
+\end{center}
 
-\section*{References}
-[Add verified sources and cite them where used.]
-% Replace the References heading and placeholder with the following
-% once the proposal contains a citation.
+\section{References}
+\textit{Sources cited in the proposal.}
+% Replace this section with the bibliography once the first source is cited.
 % \bibliographystyle{plain}
 % \bibliography{references}
-
 \end{document}

@@ -1,66 +1,47 @@
-# Mathematical typesetting
+# LaTeX handouts
 
-| Template | Use |
-| --- | --- |
-| [Mathematical notes](mathematical-notes.tex) | Lecture notes and concise observations. Choose the optional sections that fit the material. |
-| [Research proposal](research-proposal.tex) | A proposal with a one-page target and a two-page limit, including references. |
-| [Proof investigation](proof-investigation.tex) | Conjectures, supporting claims, proof gaps, and open questions. |
+| Document | PDF | Source |
+| :-- | :-- | :-- |
+| Mathematical notes | [Hamming weight example](previews/mathematical-notes.pdf) | [LaTeX](mathematical-notes.tex) |
+| Proof investigation | [Notebook template](previews/proof-investigation.pdf) | [LaTeX](proof-investigation.tex) |
+| Research proposal | [Proposal template](previews/research-proposal.pdf) | [LaTeX](research-proposal.tex) |
 
-The notes and proof templates use the handout layout. The proposal
-uses a compact title and navy headings. All three use 11-point Latin
-Modern on US Letter. See Evan Chen's
-[handouts](https://web.evanchen.cc/olympiad.html) for the typographic
-reference.
+The handout layout uses Latin Modern, red § headings, and tinted
+theorem, definition, example, and conjecture boxes. Tables use Booktabs
+rules, and ordinary proofs use the standard QED mark. The style draws
+on Evan Chen's [handouts](https://web.evanchen.cc/olympiad.html).
 
-## Build on macOS
+## Build
 
-Use MacTeX or another TeX Live distribution. From this directory run:
+From this directory, with MacTeX or TeX Live on the PATH:
 
 ~~~sh
 BIBINPUTS="$PWD/..:" latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build \
-  mathematical-notes.tex research-proposal.tex proof-investigation.tex
+  mathematical-notes.tex proof-investigation.tex research-proposal.tex
+
+latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=build \
+  ../notes/Week1-print.tex
 ~~~
 
-If Terminal cannot find MacTeX, add `/Library/TeX/texbin` to your PATH.
-Find the PDFs in the ignored `build/` directory.
+The template PDFs in `previews/` are exports from the corresponding
+sources. The Week 1 PDF is built directly from the original Markdown.
+Build products and auxiliary files go in `build/`.
 
-## Start a document
+For an Overleaf template, the main `.tex` file, `usrp-math.sty`, and
+[references.bib](../references.bib) belong at the project root.
+The template compiler is pdfLaTeX. Week 1 uses LuaLaTeX for Markdown.
 
-Copy a template and `usrp-math.sty` into your document folder. Replace the
-sample content and metadata. For Overleaf, upload both to the project root,
-select the template as your main document, and use pdfLaTeX. Upload `references.bib` next to it when you use citations.
+## Style package
 
-Use BibTeX with the `plain` style. Add verified entries to the
-[shared bibliography](../references.bib) and cite them with `\cite{key}`.
-For a proposal or proof investigation, enable the commented bibliography
-commands when adding the first citation. The local build command adds the parent
-folder to the BibTeX search path. Adjust that path when building from another folder.
+| Feature | Source |
+| :-- | :-- |
+| Shared section numbering | theorem, lemma, proposition, corollary, definition, claim, example, and exercise |
+| Open work | `conjecture`, `openquestion`, and `proofattempt` |
+| Proofs | proof with automatic QED and `qedhere` for a final display |
+| Tables | tabular with booktabs and an optional `\usrptablehead` row |
+| Pseudocode | `algorithmic` with optional line numbers and Input, Output, Precondition, and Postcondition |
+| Cross-references | `label` and `cref` or `Cref` |
+| Notation | N, R, bits, Oh, class, problemname, Prob, E, Var, poly, argmin, abs, and norm |
 
-## Statements and algorithms
-
-Use `definition`, `theorem`, `lemma`, `proposition`, `corollary`, `claim`,
-`conjecture`, `example`, `counterexample`, `remark`, `exercise`, `problem`,
-and `openquestion` in numbered sections. They share a section-based counter.
-Put `\label` immediately after the opening environment and refer to it with
-`\cref` or `\Cref`. Theorems and definitions have breakable backgrounds. The handout option also frames propositions, examples, conjectures, and remarks.
-
-Use `proof` for completed arguments, `proofattempt` for incomplete arguments,
-and `solution` for exercise solutions. Use `\qedhere` for a proof ending with
-a displayed equation. Use `algorithmic` with `[1]` for line numbers.
-`\Input`, `\Output`, `\Precondition`, and `\Postcondition` add unnumbered
-specifications. Put short algorithms in an `algorithm` float for captions and
-cross-references. Use `algorithmic` directly in the text for pseudocode that
-needs to continue across pages.
-
-## Notation
-
-| Commands | Use |
-| --- | --- |
-| `\N`, `\R`, `\bits` | Naturals, reals, and the Boolean alphabet. |
-| `\Oh`, `\poly`, `\class{NP}`, `\problemname{SAT}` | Asymptotic bounds, polynomial terms, complexity classes, and named problems. |
-| `\Prob`, `\E`, `\Var` | Probability, expectation, and variance. |
-| `\abs{x}`, `\norm{x}`, `\argmin` | Magnitudes, norms, and optimization. Starred delimiters size to their contents. |
-
-Use standard LaTeX for binomial coefficients, recurrences, graph notation,
-reduction arrows, matrices, and model-specific notation. Define notation
-specific to one investigation in its own source.
+The proposal layout targets one page, with a two-page maximum including
+references. [November 13 meeting notes](../../../meetings/2026-11-13.md)
