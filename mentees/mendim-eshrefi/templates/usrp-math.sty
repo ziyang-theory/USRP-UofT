@@ -1,0 +1,186 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{usrp-math}[2026/12/04 USRP mathematical typesetting]
+
+\newif\ifusrp@handout
+\DeclareOption{handout}{\usrp@handouttrue}
+\ProcessOptions\relax
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable}
+\RequirePackage{algorithm,algpseudocode,booktabs}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{aliascnt}
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{usrpNavy}{HTML}{24364D}
+\definecolor{usrpCharcoal}{HTML}{434950}
+\definecolor{usrpPaper}{HTML}{F2F4F6}
+\definecolor{usrpRule}{HTML}{B5BEC8}
+\definecolor{usrpSection}{HTML}{AA1748}
+\definecolor{usrpBlue}{HTML}{154E92}
+\definecolor{usrpBlueTint}{HTML}{EFF6FC}
+\definecolor{usrpGreen}{HTML}{22634C}
+\definecolor{usrpGreenTint}{HTML}{EDF7F0}
+\definecolor{usrpRed}{HTML}{963E2A}
+\definecolor{usrpRedTint}{HTML}{FCF1EC}
+\definecolor{usrpViolet}{HTML}{69427D}
+\definecolor{usrpVioletTint}{HTML}{F6F0FA}
+\titleformat{\section}{\large\bfseries\color{usrpNavy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{usrpNavy}}
+  {\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus .5ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .4ex}{.7ex}
+
+% Supply a short title only when a running header is useful.
+\newcommand{\usrprunningtitle}[1]{%
+  \pagestyle{fancy}%
+  \thispagestyle{plain}%
+  \fancyhf{}%
+  \fancyhead[L]{\small\color{usrpCharcoal}#1}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+% Compact title block. Keep author and date in the second argument.
+\newcommand{\usrptitle}[2]{%
+  \par\noindent{\LARGE\bfseries\color{usrpNavy}#1\par}%
+  \vspace{.5ex}%
+  \noindent{\small\color{usrpCharcoal}#2\par}%
+  \vspace{1.8ex}%
+}
+
+% Handouts have a centered masthead and compact, colored section markers.
+% The proposal uses the smaller title and restrained headings above.
+\ifusrp@handout
+  \hypersetup{colorlinks,linkcolor=usrpBlue,citecolor=usrpGreen,urlcolor=usrpBlue}
+  \newcommand{\usrp@sectionformat}{\large\sffamily\bfseries}
+  \newcommand{\usrp@sectionmark}[1]{\textcolor{usrpSection}{\S#1}}
+  \titleformat{\section}{\usrp@sectionformat}
+    {\usrp@sectionmark{\thesection}}{.55em}{}
+  \titleformat{\subsection}{\normalsize\sffamily\bfseries}
+    {\usrp@sectionmark{\thesubsection}}{.55em}{}
+  \renewcommand{\usrptitle}[2]{%
+    \par\begingroup\centering
+      \vspace*{1.2ex}%
+      {\LARGE\sffamily\bfseries #1\par}%
+      \vspace{1ex}%
+      {\small\scshape\color{usrpCharcoal}#2\par}%
+      \vspace{2ex}%
+    \endgroup
+  }
+  \renewcommand{\usrprunningtitle}[1]{%
+    \pagestyle{fancy}%
+    \fancyhf{}%
+    \fancyhead[L]{\ifnum\value{page}>1
+      \small\sffamily USRP \textbullet\ University of Toronto\fi}%
+    \fancyhead[R]{\ifnum\value{page}>1 \small\bfseries #1\fi}%
+    \fancyfoot[C]{\small\thepage}%
+    \renewcommand{\headrulewidth}{\ifnum\value{page}>1 .4pt\else 0pt\fi}%
+  }
+\fi
+
+% Accent headings share the color of their statement frame.
+\newcommand{\usrp@boxedtheoremstyle}[3]{%
+  \newtheoremstyle{#1}{0pt}{0pt}{#3}{0pt}
+    {\sffamily\bfseries\color{#2}}{}{\newline}{}%
+}
+\ifusrp@handout
+  \usrp@boxedtheoremstyle{usrpresult}{usrpBlue}{\itshape}
+  \usrp@boxedtheoremstyle{usrpdefinition}{usrpGreen}{\normalfont}
+  \usrp@boxedtheoremstyle{usrpexample}{usrpRed}{\normalfont}
+  \usrp@boxedtheoremstyle{usrpconjecture}{usrpViolet}{\normalfont}
+\fi
+
+% Use a shared counter while retaining each statement's cleveref type.
+\ifusrp@handout\theoremstyle{usrpresult}\else\theoremstyle{plain}\fi
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\usrp@statement}[2]{%
+  \newaliascnt{#1}{theorem}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}%
+}
+\usrp@statement{proposition}{Proposition}
+\theoremstyle{plain}
+\usrp@statement{lemma}{Lemma}
+\usrp@statement{corollary}{Corollary}
+\usrp@statement{claim}{Claim}
+\ifusrp@handout\theoremstyle{usrpdefinition}\else\theoremstyle{definition}\fi
+\usrp@statement{definition}{Definition}
+\ifusrp@handout\theoremstyle{usrpexample}\fi
+\usrp@statement{example}{Example}
+\ifusrp@handout\theoremstyle{usrpconjecture}\fi
+\usrp@statement{conjecture}{Conjecture}
+\theoremstyle{definition}
+\usrp@statement{counterexample}{Counterexample}
+\usrp@statement{exercise}{Exercise}
+\usrp@statement{problem}{Problem}
+\usrp@statement{openquestion}{Open Question}
+\theoremstyle{remark}
+\usrp@statement{remark}{Remark}
+\newtheorem*{solution}{Solution}
+\newtheorem*{proofattempt}{Proof Attempt (incomplete)}
+
+\crefname{lemma}{lemma}{lemmas}
+\crefname{proposition}{proposition}{propositions}
+\crefname{corollary}{corollary}{corollaries}
+\crefname{claim}{claim}{claims}
+\crefname{definition}{definition}{definitions}
+\crefname{example}{example}{examples}
+\crefname{counterexample}{counterexample}{counterexamples}
+\crefname{exercise}{exercise}{exercises}
+\crefname{problem}{problem}{problems}
+\crefname{conjecture}{conjecture}{conjectures}
+\crefname{remark}{remark}{remarks}
+\crefname{openquestion}{open question}{open questions}
+\Crefname{openquestion}{Open Question}{Open Questions}
+
+\tcbset{usrp statement/.style={
+  breakable, colback=usrpPaper, colframe=usrpRule,
+  boxrule=.4pt, arc=0pt, boxsep=0pt,
+  left=8pt, right=8pt, top=4pt, bottom=4pt
+}}
+\ifusrp@handout
+  % Only selected statements receive color. Ordinary proofs stay in the text.
+  \tcbset{usrp handout/.style={
+    usrp statement, colframe=#1, boxrule=.55pt, arc=3pt,
+    before skip=6pt plus 2pt, after skip=6pt plus 2pt
+  }}
+  \tcolorboxenvironment{theorem}{usrp handout=usrpBlue,colback=usrpBlueTint}
+  \tcolorboxenvironment{proposition}{usrp handout=usrpBlue,colback=usrpBlueTint}
+  \tcolorboxenvironment{definition}{usrp handout=usrpGreen,colback=usrpGreenTint}
+  \tcolorboxenvironment{example}{usrp handout=usrpRed,colback=usrpRedTint}
+  \tcolorboxenvironment{conjecture}{usrp handout=usrpViolet,colback=usrpVioletTint}
+  \tcolorboxenvironment{remark}{
+    usrp statement, boxrule=0pt, leftrule=1.5pt, colframe=usrpCharcoal
+  }
+\else
+  \tcolorboxenvironment{theorem}{usrp statement}
+  \tcolorboxenvironment{definition}{usrp statement}
+\fi
+
+\algnewcommand{\Input}{\Statex \textbf{Input:}\space}
+\algnewcommand{\Output}{\Statex \textbf{Output:}\space}
+\algnewcommand{\Precondition}{\Statex \textbf{Precondition:}\space}
+\algnewcommand{\Postcondition}{\Statex \textbf{Postcondition:}\space}
+
+% Use standard commands for matrices, norms, recurrences and displays.
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Oh}{\mathcal{O}}
+\newcommand{\class}[1]{\mathsf{#1}}
+\newcommand{\problemname}[1]{\textsc{#1}}
+\DeclareMathOperator{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
