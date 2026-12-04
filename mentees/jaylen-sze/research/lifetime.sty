@@ -1,0 +1,106 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lifetime}[2026/12/03 General-purpose personal style]
+% Works with article, report and book, under pdfLaTeX, XeLaTeX and LuaLaTeX.
+
+% ---------- Fonts ----------
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern}
+\fi
+
+% ---------- Layout ----------
+\RequirePackage[margin=1in]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{parskip}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+
+% ---------- Figures, tables, code ----------
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  breaklines=true, showstringspaces=false, frame=single,
+  rulecolor=\color{black!30}, keywordstyle=\color{blue!60!black},
+  commentstyle=\itshape\color{black!55}, stringstyle=\color{red!60!black}}
+
+% ---------- Math ----------
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+
+% ---------- Boxes ----------
+\RequirePackage[most]{tcolorbox}
+
+% ---------- Links (load late, in this order) ----------
+\RequirePackage[hidelinks,pdfusetitle]{hyperref}
+\RequirePackage[nameinlink]{cleveref}
+\RequirePackage{aliascnt}
+
+% ---------- Theorem environments (share one counter, numbered by section) ----------
+% Alias counters share the numbering but let \cref print the right name.
+\newcommand{\lifetime@newthm}[2]{%
+  \newaliascnt{#1}{definition}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\lifetime@newthm{example}{Example}
+\theoremstyle{plain}
+\lifetime@newthm{theorem}{Theorem}
+\lifetime@newthm{lemma}{Lemma}
+\lifetime@newthm{proposition}{Proposition}
+\lifetime@newthm{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\crefname{definition}{definition}{definitions}
+\crefname{example}{example}{examples}
+\crefname{theorem}{theorem}{theorems}
+\crefname{lemma}{lemma}{lemmas}
+\crefname{proposition}{proposition}{propositions}
+\crefname{corollary}{corollary}{corollaries}
+
+% ---------- Callout boxes: \begin{keyidea}[Optional title] ----------
+\newtcolorbox{keyidea}[1][Key idea]{%
+  colback=blue!4, colframe=blue!50!black, title={#1},
+  fonttitle=\bfseries, breakable, boxrule=0.6pt}
+\newtcolorbox{pitfall}[1][Pitfall]{%
+  colback=red!4, colframe=red!60!black, title={#1},
+  fonttitle=\bfseries, breakable, boxrule=0.6pt}
+
+% ---------- Notation shortcuts ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+% Starred forms resize to fit: \abs*{\frac{a}{b}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\paren}{(}{)}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+
+% ---------- Writing helpers ----------
+\newcommand{\defn}[1]{\textbf{\emph{#1}}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% ---------- Header / footer ----------
+% Title on the left, current section on the right, page number below.
+% The title is saved because \maketitle clears it; set \title in the preamble.
+\let\lifetime@notitle\@title
+\newcommand{\lifetime@title}{}
+\AtBeginDocument{%
+  \ifx\@title\lifetime@notitle\else\let\lifetime@title\@title\fi}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\let\thanks\@gobble\lifetime@title}
+\fancyhead[R]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+\endinput
