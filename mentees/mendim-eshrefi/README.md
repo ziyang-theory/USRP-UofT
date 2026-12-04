@@ -4,12 +4,11 @@ Undergraduate Student Research Program, University of Toronto
 
 ## Research interests
 
-Theoretical computer science, particularly computational complexity and the theory of machine learning.
+Computational learning theory, algorithms, computational complexity, and discrete mathematics.
 
 ## Research proposals
 
-A formal proposal is pending. Use the [proposal template](templates/research-proposal.tex)
-and the [November 13 proposal guidance](../../meetings/2026-11-13.md).
+A formal proposal is pending. [Proposal template](templates/research-proposal.tex) · [November 13 guidance](../../meetings/2026-11-13.md)
 
 ## Mathematical and lecture notes
 
@@ -19,18 +18,15 @@ and the [November 13 proposal guidance](../../meetings/2026-11-13.md).
 
 ## Literature investigations
 
-The [research index](research/README.md) describes the planned literature review
-and how to record source locators and comparisons.
+Literature review planned. [Research index](research/README.md)
 
 ## Mathematical explorations
 
-The [research index](research/README.md) describes where to record problem
-formulations, verified claims, and incomplete arguments as they develop.
+Problem formulations and proof investigations will be listed in the [research index](research/README.md).
 
 ## LaTeX templates
 
-The [template guide](templates/README.md) covers the shared style, build
-commands, bibliography, and templates for notes, proposals, and proof investigations.
+[Notes, proposal, and proof templates](templates/README.md), with build instructions and bibliography setup.
 
 ## Research resources
 

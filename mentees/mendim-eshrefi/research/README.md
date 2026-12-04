@@ -1,7 +1,6 @@
 # Research workspace
 
-Add entries as the research develops. Use your own words, name your sources,
-and label the status of each claim or argument.
+Planned records for literature, problem statements, and mathematical investigations.
 
 | Planned file | Material to record |
 | --- | --- |
@@ -11,6 +10,5 @@ and label the status of each claim or argument.
 | research-log.md | Date, what you tried, what you learned, and the next concrete step. |
 
 Use the [proof investigation template](../templates/proof-investigation.tex)
-for numbered statements or longer derivations. Add verified citations to the
-[shared bibliography](../references.bib) when you use them. The repository is
-public. Keep private drafts in a local workspace until you choose to share them.
+for numbered statements and longer derivations. See the
+[shared bibliography](../references.bib) for citations.
