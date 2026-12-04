@@ -31,11 +31,17 @@ Design a \(\CANREACH\) algorithm that does the following:
   \end{cases}
 \]
 
-CANREACH determines whether there is a patth from u to v in at most \(2^i\) steps. 
-The base case is when \(i = 0\) and when you can get from u to v directly.
+CANREACH determines whether there is a path from u to v in at most \(2^i\) steps. 
+The base case is when \(i = 0\) and when you can get from u to v directly. \\
+Recursively, for each vertex z in the graph: \\
+- Compute CANREACH($u$,$z$,$i$-1) \\
+- Compute CANREACH($z$,$v$,$i$-1) \\ 
+You can reach v if both are true.  \\
+
+This works because, for vertices $u$ and $v$, there exists a path of length at most $2^i$ if and only if there exists a midpoint $z$ such that $u \to z$ takes at most $2^{i-1}$ steps and $z \to v$ takes at most $2^{i-1}$ steps.
 
 
-This will use \(\log m\) space at a single step and have the recursive reduction
+This will use \(\log m\) space at a single step and have the recursive reduction 
 \[
   S_n = 
 \]
