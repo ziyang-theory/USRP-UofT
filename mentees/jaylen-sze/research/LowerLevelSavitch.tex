@@ -1,0 +1,43 @@
+% Requires lifetime.sty in the same folder.
+% Build: latexmk -pdf savitch.tex
+\documentclass[11pt]{article}
+\usepackage{lifetime}
+
+\DeclareMathOperator{\CANREACH}{CANREACH}
+
+\title{Lower Level Savitch Attempt}
+\author{Jaylen Sze}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{General Idea}
+
+You can try to simulate all the states of any non-deterministic Turing machine
+using a deterministic Turing machine. Let a graph represent all the states of
+any non-deterministic Turing machine. This graph will have \(2^{O(S(n))}\)
+number of vertices because that's the number of different combinations of a
+\(O(S(n))\) length tape, the transition table and list of states are finite
+\(O(1)\) (don't grow with \(n\)) and the read write head just stores a position
+which is \(\log(S(n))\).
+
+Design a \(\CANREACH\) algorithm that does the following:
+\[
+  \CANREACH(u, v, i) =
+  \begin{cases}
+    \text{YES} & \text{if } \exists \text{ a path from } u \text{ to } v in less than 2^i steps \\
+    \text{NO}  & \text{otherwise.}
+  \end{cases}
+\]
+
+CANREACH determines whether there is a patth from u to v in at most \(2^i\) steps. 
+The base case is when \(i = 0\) and when you can get from u to v directly.
+
+
+This will use \(\log m\) space at a single step and have the recursive reduction
+\[
+  S_n = 
+\]
+
+\end{document}
