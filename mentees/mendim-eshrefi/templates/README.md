@@ -6,17 +6,11 @@
 | [Research proposal](research-proposal.tex) | A proposal with a one-page target and a two-page limit, including references. |
 | [Proof investigation](proof-investigation.tex) | Conjectures, supporting claims, proof gaps, and open questions. |
 
-The notes and proof templates use the package's handout option. It pairs
-11-point Latin Modern body text with a centered title, colored section signs,
-running headers, and soft statement boxes: blue for results, green for
-definitions, rust for examples, and violet for conjectures. The proposal
-keeps the compact title and quieter page layout. All use US Letter.
-
-The handout design takes cues from Evan Chen's
-[Orders Modulo a Prime](https://web.evanchen.cc/handouts/ORPR/ORPR.pdf) and
-[Introduction to Functional Equations](https://web.evanchen.cc/handouts/FuncEq-Intro/FuncEq-Intro.pdf).
-The numbered pseudocode follows the CSC265 visual reference.
-
+The notes and proof templates use the handout layout. The proposal
+uses a compact title and navy headings. All three use 11-point Latin
+Modern on US Letter. See Evan Chen's
+[handouts](https://web.evanchen.cc/olympiad.html) for the typographic
+reference.
 
 ## Build on macOS
 
