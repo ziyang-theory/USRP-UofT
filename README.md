@@ -6,7 +6,7 @@ The first three months focus on reading, watching lectures, and exploring areas 
 
 Use the [shared roadmap](mentor/roadmap.md) as a starting point, and adjust your pace to your time and interests. You can watch more or fewer videos, or skip some, while keeping prerequisite dependencies in mind.
 
-Our next regular Friday meeting is **December 4**. If you are still choosing a project, keep looking for a research problem. If you have chosen a project, work on the first step you discussed with Ziyang. There is no assigned group reading. See the [Week 8 plan](mentor/roadmap.md#week-8) and the [November 27 meeting notes](meetings/2026-11-27.md). Read [CONTRIBUTING.md](CONTRIBUTING.md) to learn how to add notes and ask for feedback.
+The [December 4 meeting notes](meetings/2026-12-04.md) cover Jaylen's formal verification project and possible approaches to lower bounds for Darren's graph theory project. See the [Week 8 plan](mentor/roadmap.md#week-8) for guidance on choosing or starting a project. Read [CONTRIBUTING.md](CONTRIBUTING.md) to learn how to add notes and ask for feedback.
 
 One project option is to [extend SecCol](mentor/projects/seccol/README.md), Ziyang’s work on how AI agents can collaborate over private data.
 

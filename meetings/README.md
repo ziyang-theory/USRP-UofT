@@ -4,8 +4,6 @@
 
 We meet every Friday from 4:30 to 5:30 p.m. Toronto time on [Ziyang's Zoom meeting](https://utoronto.zoom.us/j/9668832476). We will share the passcode privately in the Discord channel.
 
-Our next regular Friday meeting is **Friday, December 4, 2026**, at the usual time. This week's focus is choosing a research problem or starting work on your project. There is no assigned group reading. See the [November 27 meeting notes](2026-11-27.md).
-
 ### Agenda
 
 - 4:30 to 4:45 p.m. (15 minutes): Ziyang gives a general talk about theoretical research.
@@ -22,6 +20,7 @@ There will be **no Wednesday meeting on October 28, 2026**, due to reading week.
 
 ## Meeting notes
 
+- [December 4, 2026: Formal verification and graph theory lower bounds](2026-12-04.md).
 - [November 27, 2026: Research proposals and next steps](2026-11-27.md).
 - [November 20, 2026: Project proposal reviews and research plans](2026-11-20.md).
 - [November 13, 2026: Project proposals and research directions](2026-11-13.md).
