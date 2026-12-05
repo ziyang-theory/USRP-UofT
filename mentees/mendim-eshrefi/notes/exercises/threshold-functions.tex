@@ -1,0 +1,45 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[handout]{usrp-math}
+\hypersetup{pdftitle={Threshold Functions and Version Spaces}}
+\begin{document}
+\usrptitle{Threshold Functions and Version Spaces}
+  {Mendim Eshrefi \quad|\quad Exercise attempts \quad|\quad 4 December 2026}
+
+\section{Setup}
+The exercise used \(f_c(t)=\mathbf{1}\{t\le c\}\) with candidate
+cutoffs \(c=0,\dots,15\). These are excerpts from my first answers
+in a guided exercise, with notation typeset for readability.
+
+\section{Evaluating at level five}
+\begin{quote}
+Everything from \(f_0\) to \(f_4\) is to be predicted as \(0\)
+because \(4<5\), and everything below that as well, but everything
+above and including \(f_5\) is to be considered as \(1\), since
+\(5\ge5,\dots,14\ge5\), for that reason we have this kind of divide.
+\end{quote}
+
+\section{Version space after a prediction}
+\begin{quote}
+If my prediction is correct, then according to version space I would
+be left with \(\{f_5,\dots,f_{14}\}\).
+\end{quote}
+
+\section{Trying an adversarial sequence}
+\begin{quote}
+This really depends on the level the adversary asks about, lets say
+it asks us about level \(16\), then this means that \(f_0\) all the
+way to \(f_{15}\) would be in the label \(0\), and \(f_{16}\) would
+be in the label \(1\), but now say its a mistake, then we're left
+with \(f_1\) to \(f_{15}\).
+\end{quote}
+The attempt then tried to continue by removing candidates one at a
+time. The fourth answer raised a question about what counts as a query.
+
+\section{Points for revision}
+Feedback on the attempt flagged the omitted endpoint \(f_{15}\), the
+distinction between the correct and incorrect prediction branches, and
+the use of \(f_{16}\) outside the exercise's class. The adversarial
+argument is still a first attempt. The next step is to account for
+how many candidates survive an incorrect majority prediction.
+
+\end{document}
