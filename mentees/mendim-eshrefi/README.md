@@ -12,6 +12,10 @@ My interests include computational learning theory, algorithms, and computationa
 | 3 | Notes and reading links | [Index](notes/Week3-notes.md) |
 | 4 | Notes link | [Index](notes/Week4-notes.md) |
 
+## Exercises
+
+- [Threshold functions and version spaces](notes/exercises/threshold-functions.pdf) · [LaTeX](notes/exercises/threshold-functions.tex) — first attempt at threshold evaluation, version-space updates, and an adversarial mistake argument.
+
 ## Research
 
 The [research index](research/README.md) lists the planned records for
