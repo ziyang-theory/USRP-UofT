@@ -1,11 +1,19 @@
-# Research index
+# Research
 
-| Planned record | Scope |
-| :-- | :-- |
-| Literature review | Closest results, relevant assumptions, and page or theorem references |
-| Problem formulation | Model, input representation, and target statement |
-| Mathematical investigations | Worked cases, conjectures, and incomplete arguments |
-| Research log | Dated attempts, outcomes, and next steps |
+## Current project
 
-[Proof investigation template](../templates/previews/proof-investigation.pdf) ·
-[Shared bibliography](../references.bib)
+[Structural Properties of Littlestone Dimension in Sparse Threshold Classes](sparse-thresholds/README.md)
+
+The project studies how shared activity constraints and local changes to a hypothesis class affect its optimal deterministic mistake bound. The first case asks when increasing the resolution of a single group changes that bound. [Model and question](sparse-thresholds/README.md#model-and-question)
+
+## Existing mathematical work
+
+[Threshold functions and version spaces](../notes/exercises/threshold-functions.pdf) · [LaTeX source](../notes/exercises/threshold-functions.tex). The December 4 exercise contains an initial cutoff partition, a version-space update attempt, and an incomplete adversarial argument.
+
+## Research discussion
+
+[December 11 discussion questions](sparse-thresholds/README.md#december-11-research-discussion) · [USRP meeting records](../../../meetings/README.md) · [Proposal guidance](../../../mentor/roadmap.md#week-6)
+
+## Literature
+
+[Selected primary references](sparse-thresholds/README.md#literature) · [BibTeX bibliography](../references.bib)
