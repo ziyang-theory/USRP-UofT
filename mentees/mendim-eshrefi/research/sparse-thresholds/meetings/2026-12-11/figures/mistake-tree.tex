@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  query/.style={draw=statementrule,fill=statementpaper,rounded corners=2pt,inner sep=3pt},
+  every node/.style={font=\small},level distance=1.05cm,
+  level 1/.style={sibling distance=4.1cm},
+  level 2/.style={sibling distance=1.85cm}]
+\node[query] {$t=2$}
+  child {node[query] {$t=1$}
+    child {node {$c=0$} edge from parent node[above left] {$0$}}
+    child {node {$c=1$} edge from parent node[above right] {$1$}}
+    edge from parent node[above left] {$0$}}
+  child {node[query] {$t=3$}
+    child {node {$c=2$} edge from parent node[above left] {$0$}}
+    child {node {$c=3$} edge from parent node[above right] {$1$}}
+    edge from parent node[above right] {$1$}};
+\end{tikzpicture}

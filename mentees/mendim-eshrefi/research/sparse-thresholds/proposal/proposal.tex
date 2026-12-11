@@ -1,0 +1,59 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[handout]{usrp-math}
+\hypersetup{
+  pdftitle={Structural Properties of Littlestone Dimension in Sparse Threshold Classes},
+  pdfauthor={Mendim Eshrefi}
+}
+\begin{document}
+\usrptitle{Structural Properties of Littlestone Dimension\\
+  in Sparse Threshold Classes}
+  {Mendim Eshrefi \quad|\quad University of Toronto \quad|\quad USRP-UofT}
+
+\section{Motivation and question}
+Independent classes on disjoint query domains have additive mistake
+bounds. A shared limit on the number of positive cutoffs couples the
+groups. What controls the effect of refining a single group?
+
+For nonnegative integer group lengths $\mathbf u=(u_1,\ldots,u_m)$,
+a fixed target chooses integer cutoffs $0\le c_i\le u_i$, with at most
+$s$ positive entries and $0\le s\le m$. It answers
+$f_{\mathbf c}(i,t)=\mathbf 1\{t\le c_i\}$ on legal queries
+$1\le i\le m$ and $1\le t\le u_i$. The Littlestone dimension
+$D_s(\mathbf u)$ is the optimal deterministic worst-case mistake
+bound when the sequence agrees with a fixed target. The immediate
+question is to characterize the positive integers $n$ for which
+\[
+  D_2(3,n,n)-D_2(1,n,n)=1.
+\]
+
+\section{Closest literature}
+Littlestone's mistake trees characterize the optimal bound
+\cite{lst1988}. Maass and Tur\'an give the threshold baseline
+\cite{mt1992}. Daga and Ramu study exact dimensions and refinement
+methods for interval classes \cite{dr2026}. In the present model,
+each positive set is a prefix in a named group, and the groups share
+a budget on the number of nonempty prefixes.
+
+\section{Intended contribution and method}
+The aim is a criterion in terms of the lengths or the structure of
+the surviving cutoffs. Compare the two version spaces at a legal
+query. A positive label commits an activity slot, while a negative
+label lowers the cap on one cutoff. Seek a lower bound with a
+shattered tree and a matching upper bound by bounding the depth
+available after each possible root query.
+
+\section{First investigation}
+Work through $n=2$ and $n=3$ using both bounds. Then test a candidate
+family such as $n=2^a$ for $a\ge1$ and look for a proof that applies
+throughout that family. The broader question is which shared
+constraints govern the effect of local refinement, including when
+the untouched group lengths differ.
+
+\smallskip
+\noindent\footnotesize The proposal is a research plan. Editorial and
+typesetting preparation used AI assistance.
+
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
