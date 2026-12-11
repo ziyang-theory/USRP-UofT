@@ -1,0 +1,15 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{research-beamer}[2026/12/10 USRP research slides]
+\RequirePackage[T1]{fontenc}\RequirePackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\RequirePackage{research-palette}
+\usefonttheme{serif}
+\setbeamercolor{block title}{fg=statementblue,bg=statementpaper}
+\setbeamercolor{block body}{fg=ink,bg=statementpaper}
+\setbeamercolor{normal text}{fg=ink,bg=white}\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \vspace{.30cm}\noindent\insertframetitle\par
+  \vspace{.12cm}{\color{accent!65}\hrule height .4pt}\vspace{.09cm}}
+\setbeamertemplate{navigation symbols}{}\setbeamersize{text margin left=0.72cm,text margin right=0.72cm}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hspace{.72cm}{\scriptsize\color{muted}USRP-UofT \enspace / \enspace 11 December 2026}\hfill{\scriptsize\color{muted}\insertframenumber}\hspace{.72cm}}\vspace{.16cm}}

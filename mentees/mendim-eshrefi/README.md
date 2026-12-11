@@ -10,6 +10,11 @@ My interests are computational learning theory, theoretical computer science, an
 
 I am studying optimal deterministic mistake bounds for threshold functions on several ordered groups. A shared budget limits the number of groups with a positive cutoff. My immediate question is when refining just one group increases the mistake bound. See the [research index](research/README.md) for the problem, related reading, and existing work.
 
+| Document | Material |
+| --- | --- |
+| Research proposal | [PDF](research/sparse-thresholds/proposal/proposal.pdf) · [LaTeX](research/sparse-thresholds/proposal/proposal.tex) |
+| December 11 presentation | [PDF](research/sparse-thresholds/meetings/2026-12-11/slides.pdf) · [LaTeX](research/sparse-thresholds/meetings/2026-12-11/slides.tex) |
+
 ## Mathematical investigations
 
 - [Threshold functions and version spaces](notes/exercises/threshold-functions.pdf) · [LaTeX source](notes/exercises/threshold-functions.tex). The December 4 exercise records my first attempts at threshold evaluation, updating the version space, and constructing an adversarial sequence.

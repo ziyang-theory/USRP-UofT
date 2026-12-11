@@ -1,0 +1,133 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{research-beamer}
+\newcommand{\signal}[1]{{\color{statementblue}\bfseries #1}}
+\newcommand{\src}[1]{\par\vspace{.13cm}{\scriptsize\color{muted}#1}}
+\hypersetup{pdftitle={When does a finer threshold cost one more mistake?},pdfauthor={Mendim Eshrefi}}
+\begin{document}
+\begin{frame}
+\centering
+{\LARGE\bfseries When does a finer threshold\\[2pt]cost one more mistake?\par}
+\medskip
+{\large\color{statementblue}Online learning with sparse thresholds\par}
+\bigskip
+Mendim Eshrefi \enspace\textperiodcentered\enspace University of Toronto\par
+\smallskip
+{\small USRP-UofT \enspace\textperiodcentered\enspace 11 December 2026}
+\end{frame}
+
+\begin{frame}{One query asks for one bit}
+One group has levels $1,2,3$. A hidden cutoff $c$ labels the first $c$ levels positive. Cutoff zero is allowed.
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rccc@{}}\toprule
+Cutoff $c$ & Level 1 & \textcolor{accent}{Level 2} & Level 3\\\midrule
+0 & 0 & \textcolor{accent}{0} & 0\\
+1 & 1 & \textcolor{accent}{0} & 0\\
+2 & 1 & \textcolor{accent}{1} & 0\\
+3 & 1 & \textcolor{accent}{1} & 1\\\bottomrule
+\end{tabular}\end{center}
+At level 2 the learner predicts one bit. A revealed 1 leaves cutoffs $\{2,3\}$, whichever prediction the learner made.
+\end{frame}
+
+\begin{frame}{A tree that forces two mistakes}
+\centering
+\scalebox{1.28}{\input{figures/mistake-tree}}\par\vspace{.25cm}
+Follow the edge opposite the prediction. Every leaf has a cutoff that explains both answers. A third level would require eight distinct cutoffs.
+\src{Mistake-tree characterization: \href{https://link.springer.com/article/10.1007/BF00116827}{Littlestone (1988), Theorem~3}.}
+\end{frame}
+
+\begin{frame}{A positive answer spends an activity slot}
+Lengths $(2,1)$, budget one. Query \signal{level 1 of group 1}.
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}cll@{}}\toprule
+Observed bit & Surviving vectors & What follows\\\midrule
+1 & $(1,0),(2,0)$ & Group 2 is inactive.\\
+0 & $(0,0),(0,1)$ & Group 2 can still be active.\\\bottomrule
+\end{tabular}
+\end{center}
+In general, the $1$ branch spends a slot and leaves an independent
+chain of positive cutoffs. The $0$ branch lowers the tested cap to $t-1$
+and keeps all $s$ slots.
+\end{frame}
+
+
+\begin{frame}{Refine one group, keep the budget fixed}
+Keep three groups and allow at most two positive cutoffs. Double the
+cutoff choices of the first group, from $\{0,1\}$ to $\{0,1,2,3\}$.
+The other two groups stay fixed.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Untouched lengths & Before & After \\\midrule
+$(2,2)$ & $(1,2,2)$ & $(3,2,2)$ \\
+$(3,3)$ & $(1,3,3)$ & $(3,3,3)$ \\\bottomrule
+\end{tabular}
+\end{center}
+These are the first comparisons. What changes in the two branches
+of a potential root query?
+\end{frame}
+
+\begin{frame}{The research question}
+Write $D_s(\mathbf u)$ for the Littlestone dimension of the sparse
+threshold class, or its optimal deterministic mistake bound.
+\begin{block}{One prescribed refinement}
+For which positive integers $n$ does
+\[
+  D_2(3,n,n)-D_2(1,n,n)=1?
+\]
+\end{block}
+The broader question is how a shared structural constraint changes
+the effect of a local refinement.
+\end{frame}
+
+\begin{frame}{Backup / The one-group baseline}
+If a threshold class has $q$ consecutive cutoffs and every separating
+level is available, its mistake bound is $\lfloor\log_2 q\rfloor$.
+\medskip
+
+\signal{Upper bound.} Predict the majority label on the surviving
+cutoffs. Each mistake leaves at most half the candidates.
+
+\medskip
+\signal{Lower bound.} If $q\ge 2^d$, use a separating level with at
+least $2^{d-1}$ cutoffs on each side, and repeat to depth $d$.
+
+\src{\href{https://link.springer.com/article/10.1007/BF00992674}{Maass--Tur\'an (1992), Proposition~4.2 and the following remark}.}
+\end{frame}
+
+\begin{frame}{Backup / Uniform and local refinement}
+The map $u\mapsto 2u+1$ doubles the number of cutoff choices in a
+group. In the uniform case this applies to every coordinate. In the
+local case it applies only to one prescribed coordinate.
+\medskip
+
+Can one extend every leaf of a coarse mistake tree using the new
+queries and still respect the activity budget? How does the answer
+depend on which coordinate is refined?
+
+\src{Related proof techniques: \href{https://arxiv.org/abs/2611.28727v1}{Daga--Ramu (2026), Lemmas~20 and 21(e)}, for interval classes.}
+\end{frame}
+
+\begin{frame}{Backup / Equal lengths as a comparison}
+As a comparison, take all groups of length $n$. For a single group the
+cutoff count is $n+1$, and the threshold rank changes at powers of two
+in that count.
+\medskip
+
+The sparse problem has a shared budget. For a family of equal untouched
+lengths, compare the upper bound across legal root queries with the
+depth of a constructed tree. This gives a way to test a candidate
+criterion on a family such as $n=2^a$.
+\end{frame}
+
+\begin{frame}{Backup / What would certify a finite rank?}
+\begin{itemize}
+\item A lower-bound certificate gives a complete query tree, with a
+  legal cutoff vector witnessing every root-to-leaf path.
+\item An upper-bound certificate rules out greater depth by checking
+  the child version spaces of every legal first query.
+\item Finite checks can refute a proposed criterion. A theorem for an
+  infinite family needs a separate argument.
+\end{itemize}
+
+\src{Editorial and typesetting preparation used AI assistance.}
+\end{frame}
+\end{document}

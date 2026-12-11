@@ -2,6 +2,15 @@
 
 Thresholds on disjoint groups can be treated separately when every combination of local cutoffs is allowed. A shared activity budget couples the groups. This project asks how that constraint changes the effect of refining an individual group.
 
+## Proposal and presentation
+
+| Document | Files |
+| --- | --- |
+| Research proposal | [PDF](proposal/proposal.pdf) · [LaTeX](proposal/proposal.tex) |
+| December 11 presentation | [PDF](meetings/2026-12-11/slides.pdf) · [LaTeX](meetings/2026-12-11/slides.tex) |
+
+The presentation has six main slides and four backups. The backups give the one-group baseline, the distinction between uniform and local refinement, and what would certify a finite rank.
+
 ## Model and question
 
 Let $\mathbf u=(u_1,\ldots,u_m)$ give the nonnegative integer lengths of the named groups. A target fixes integer cutoffs $0\le c_i\le u_i$ subject to $|\{i:c_i>0\}|\le s$, where $0\le s\le m$. A legal query gives a group $1\le i\le m$ and a level $1\le t\le u_i$. The target's label at that query is
@@ -37,3 +46,16 @@ Start with the [December 4 threshold exercise](../../notes/exercises/threshold-f
 - **Shalev-Shwartz and Ben-David (2014)**, §21.1, for realizable online learning and mistake bounds. [Online Learning chapter](https://doi.org/10.1017/CBO9781107298019.022)
 
 [BibTeX bibliography](../../references.bib) · [Research index](../README.md)
+
+## Build from this directory
+
+Use pdfLaTeX via `latexmk`, with the packages used by the [USRP handout template](../../templates/README.md), plus Beamer and TikZ for the slides.
+
+```sh
+(cd proposal && TEXINPUTS="../../../templates//:" BIBINPUTS="../../../:" \
+  latexmk -pdf -interaction=nonstopmode -halt-on-error proposal.tex)
+(cd meetings/2026-12-11 && \
+  latexmk -pdf -interaction=nonstopmode -halt-on-error slides.tex)
+```
+
+The proposal uses the personal bibliography and the shared USRP style. The slide directory contains its theme, palette, and [mistake-tree figure](meetings/2026-12-11/figures/mistake-tree.tex).
