@@ -27,15 +27,6 @@ $$
 
 The change from length one to length three doubles the cutoff choices in the first group while the other lengths and the activity budget stay fixed. More generally, what properties of the remaining groups determine the effect of a prescribed local refinement?
 
-## December 11 research discussion
-
-Start with the [December 4 threshold exercise](../../notes/exercises/threshold-functions.pdf) ([source](../../notes/exercises/threshold-functions.tex)), especially the split at level five and the attempted adversarial continuation. Then consider how a shared activity budget affects the hypotheses that can witness the leaves of a mistake tree.
-
-- When can a prescribed group supply one more level at the leaves of a mistake tree?
-- Which family of lengths would give a useful first test for a structural criterion?
-- Which existing models capture shared cardinality constraints in online learning?
-
-[Regular Friday meeting information](../../../../meetings/README.md) · [Research proposal requirements](../../../../mentor/roadmap.md#week-6)
 
 ## Literature
 
